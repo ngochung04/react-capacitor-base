@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: android-${{ github.ref }}
@@ -21,12 +21,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     env:
       OTA_GITHUB_REPO: ${{ github.repository }}
 
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Java
         uses: actions/setup-java@v6
@@ -72,13 +76,34 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "${GITHUB_OUTPUT}"
+
+  # Separate job so the write token is never exposed to npm packages or Gradle plugins.
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download release APK
+        uses: actions/download-artifact@v8
+        with:
+          name: android-release-apk
+
       # The OTA workflow creates the release from the same push and finishes first.
       - name: Attach APK to the release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          VERSION="$(node -p "require('./package.json').version")"
+          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected version"
+            exit 1
+          fi
           TAG="v${VERSION}"
           APK="xo-so-mien-nam-${VERSION}.apk"
           for _ in {1..12}; do
@@ -92,5 +117,5 @@ jobs:
             echo "${TAG} already has ${APK}"
             exit 0
           fi
-          cp android/app/build/outputs/apk/release/app-release.apk "${APK}"
+          mv app-release.apk "${APK}"
           gh release upload "${TAG}" "${APK}"
