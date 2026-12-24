@@ -17,7 +17,9 @@ function requiredElement<T extends HTMLElement>(
 
 const ui = {
   tabs: requiredElement('#day-tabs', HTMLElement),
-  pickDate: requiredElement('#pick-date', HTMLFormElement),
+  pickDate: requiredElement('#pick-date', HTMLElement),
+  pickSub: requiredElement('#pick-sub', HTMLElement),
+  pickMain: requiredElement('#pick-main', HTMLElement),
   dateInput: requiredElement('#date-input', HTMLInputElement),
   dayLabel: requiredElement('#day-label', HTMLElement),
   board: requiredElement('#board', HTMLElement),
@@ -25,16 +27,16 @@ const ui = {
   toast: requiredElement('#toast', HTMLElement),
 }
 
-const ROW_LABELS: [key: string, label: string][] = [
-  ['g8', 'Giải tám'],
-  ['g7', 'Giải bảy'],
-  ['g6', 'Giải sáu'],
-  ['g5', 'Giải năm'],
-  ['g4', 'Giải tư'],
-  ['g3', 'Giải ba'],
-  ['g2', 'Giải nhì'],
-  ['g1', 'Giải nhất'],
-  ['db', 'Giải ĐB'],
+const ROW_LABELS: [key: string, label: string, short: string][] = [
+  ['g8', 'Giải tám', 'G8'],
+  ['g7', 'Giải bảy', 'G7'],
+  ['g6', 'Giải sáu', 'G6'],
+  ['g5', 'Giải năm', 'G5'],
+  ['g4', 'Giải tư', 'G4'],
+  ['g3', 'Giải ba', 'G3'],
+  ['g2', 'Giải nhì', 'G2'],
+  ['g1', 'Giải nhất', 'G1'],
+  ['db', 'Giải ĐB', 'ĐB'],
 ]
 
 let recent: Day[] = []
@@ -103,7 +105,7 @@ function shortWeekday(raw: string): string {
 
 function renderTabs() {
   ui.tabs.replaceChildren()
-  const active = current ? toIso(current.date) : undefined
+  const active = ui.dateInput.value
   const today = todayIso()
 
   for (const day of recent) {
@@ -119,7 +121,7 @@ function renderTabs() {
 
     const sub = document.createElement('span')
     sub.className = 'chip-sub'
-    sub.textContent = isToday ? 'Hôm nay' : shortWd
+    sub.textContent = isToday ? 'Nay' : shortWd
 
     const main = document.createElement('span')
     main.className = 'chip-main'
@@ -129,25 +131,34 @@ function renderTabs() {
 
     button.addEventListener('click', () => {
       current = day
-      renderTabs()
-      renderBoard()
       if (iso) {
         ui.dateInput.value = iso
       }
+      ui.error.hidden = true
+      renderTabs()
+      renderBoard()
     })
     ui.tabs.append(button)
   }
+
+  // a date outside the strip shows in the picker cell, year included
+  const picked = active !== '' && !recent.some((day) => toIso(day.date) === active)
+  ui.pickDate.classList.toggle('is-on', picked)
+  ui.pickSub.textContent = picked ? active.slice(0, 4) : 'Chọn'
+  ui.pickMain.textContent = picked
+    ? `${active.slice(8, 10)}/${active.slice(5, 7)}`
+    : 'Ngày'
 }
 
 function renderBoard() {
   const day = current
   ui.board.replaceChildren()
   if (!day) {
-    ui.dayLabel.textContent = ''
+    ui.dayLabel.textContent = 'Xổ số miền Nam'
     return
   }
 
-  ui.dayLabel.textContent = `${day.weekday}, ${day.date}`
+  ui.dayLabel.textContent = `Xổ số miền Nam ${day.weekday}, ${day.date}`
 
   const table = document.createElement('table')
   table.className = 'kq'
@@ -159,24 +170,18 @@ function renderBoard() {
   const corner = document.createElement('th')
   corner.className = 'corner'
   corner.scope = 'col'
-  corner.textContent = 'Giải'
+  corner.setAttribute('aria-label', 'Giải')
   headRow.append(corner)
   for (const province of day.provinces) {
     const th = document.createElement('th')
     th.scope = 'col'
-    const name = document.createElement('span')
-    name.className = 'p-name'
-    name.textContent = province.name
-    const code = document.createElement('span')
-    code.className = 'p-code'
-    code.textContent = province.code
-    th.append(name, code)
+    th.textContent = province.name
     headRow.append(th)
   }
   thead.append(headRow)
 
   const tbody = document.createElement('tbody')
-  for (const [key, label] of ROW_LABELS) {
+  for (const [key, label, short] of ROW_LABELS) {
     if (!day.provinces.some((p) => p.prizes[key]?.length)) {
       continue
     }
@@ -188,20 +193,17 @@ function renderBoard() {
     }
     const th = document.createElement('th')
     th.scope = 'row'
-    th.textContent = label
+    th.textContent = short
+    th.setAttribute('aria-label', label)
     tr.append(th)
     for (const province of day.provinces) {
       const td = document.createElement('td')
-      td.className = `cell-${key}`
-      const numWrap = document.createElement('div')
-      numWrap.className = `num-wrap is-${key}`
       for (const number of province.prizes[key] ?? []) {
         const line = document.createElement('span')
         line.className = 'num'
         line.textContent = number
-        numWrap.append(line)
+        td.append(line)
       }
-      td.append(numWrap)
       tr.append(td)
     }
     tbody.append(tr)
@@ -214,14 +216,20 @@ function renderBoard() {
 // a picked date never enters the 7-day strip: that strip stays "the last 7 draws"
 async function showDay(iso: string) {
   ui.error.hidden = true
-  ui.dayLabel.textContent = 'Đang tải…'
+  renderTabs()
   renderLoading()
   try {
-    current = await fetchDay(iso)
-    ui.dateInput.value = iso
-    renderTabs()
+    const day = await fetchDay(iso)
+    // another day was picked while this one was loading
+    if (ui.dateInput.value !== iso) {
+      return
+    }
+    current = day
     renderBoard()
   } catch (error) {
+    if (ui.dateInput.value !== iso) {
+      return
+    }
     current = undefined
     renderBoard()
     ui.error.textContent =
@@ -256,14 +264,6 @@ async function loadRecent() {
     loading = false
   }
 }
-
-ui.pickDate.addEventListener('submit', (event) => {
-  event.preventDefault()
-  const iso = ui.dateInput.value
-  if (iso) {
-    void showDay(iso)
-  }
-})
 
 ui.dateInput.addEventListener('change', () => {
   const iso = ui.dateInput.value

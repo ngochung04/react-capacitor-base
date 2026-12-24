@@ -1,111 +1,33 @@
 :root {
   color-scheme: light;
-  /* ==========================================================================
-     Authentic Vietnamese Lottery Palette (Minh Ngọc / XSKT Brand Colors)
-     ========================================================================== */
-  --primary: #c21807; /* Sắc đỏ son truyền thống đặc trưng vé số */
-  --primary-hover: #9e1204;
-  --primary-dark: #800c02;
-  --primary-surface: #fff1f0;
-  --primary-border: #ffccc7;
+  --red: #c21807;
+  --red-dark: #8c0000;
+  --line: #e0e0e0;
+  --bar-h: 46px;
+  --head-h: 32px;
+  --label-w: 32px;
+  --chip-fs: clamp(12px, 3.7vw, 14px);
+  /* Android WebView < 140 reports env() as 0; Capacitor injects --safe-area-inset-* instead */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 
-  --accent-gold: #d48806;
-  --gold-surface: #fffbe6;
-  --gold-border: #ffe58f;
-  --accent-blue: #096dd9; /* Sắc xanh giải 8 */
-  --blue-surface: #e6f7ff;
-  --blue-border: #91d5ff;
-
-  --bg: #f0f2f5;
-  --card: #ffffff;
-  --border: #d9d9d9;
-  --border-light: #f0f0f0;
-  --header-bg: #ffffff;
-
-  --text: #141414;
-  --text-muted: #595959;
-  --text-sub: #8c8c8c;
-
-  --table-head-bg: #8c0000; /* Header đài đỏ đô truyền thống */
-  --table-head-text: #ffffff;
-  --table-label-bg: #fafafa;
-  --table-label-border: #d9d9d9;
-  --table-stripe: #fafcff;
-
-  --special-bg: #fff1f0; /* Highlight Giải Đặc Biệt */
-  --special-border: #ffa39e;
-  --special-text: #cf1322;
-
-  --top-bg: #f9f0ff; /* Highlight Giải Tám */
-  --top-border: #d3adf7;
-  --top-text: #1d39c4;
-
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
-
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --radius-pill: 9999px;
-
-  --font-sans:
-    "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
-    Arial, sans-serif;
-  --font-mono:
-    "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono",
-    monospace;
-
-  /* ==========================================================================
-     Fluid Typography System - Tablet Base = 24px (1.5rem at 768px viewport)
-     Formula: clamp(min, intercept + slope*vw, max)
-     ========================================================================== */
-  --fs-2xs: clamp(0.84rem, 0.59rem + 1.1vw, 1.15rem); /* Nhãn phụ, mã đài */
-  --fs-xs: clamp(0.9rem, 0.6rem + 1.35vw, 1.3rem); /* Gợi ý, chữ nhỏ */
-  --fs-sm: clamp(0.97rem, 0.61rem + 1.59vw, 1.45rem); /* Tên giải G8..G1 */
-  --fs-base: clamp(
-    1rem,
-    0.56rem + 1.96vw,
-    1.65rem
-  ); /* Tablet = 24px (1.5rem at 768px) */
-  --fs-md: clamp(
-    1.12rem,
-    0.63rem + 2.21vw,
-    1.85rem
-  ); /* Thông báo, tiêu đề phụ */
-  --fs-lg: clamp(1.25rem, 0.7rem + 2.45vw, 2.05rem); /* Tên đài tỉnh */
-  --fs-xl: clamp(1.35rem, 0.71rem + 2.94vw, 2.35rem); /* Tiêu đề trang */
-  --fs-2xl: clamp(
-    1.6rem,
-    0.85rem + 3.43vw,
-    2.85rem
-  ); /* Tiêu đề chính / Banner */
-
-  /* ==========================================================================
-     Fluid Spacing & Component Dimensions (Proportionally scaled for Tablet)
-     ========================================================================== */
-  --space-3xs: clamp(0.2rem, 0.12rem + 0.35vw, 0.45rem);
-  --space-2xs: clamp(0.35rem, 0.22rem + 0.55vw, 0.7rem);
-  --space-xs: clamp(0.5rem, 0.35rem + 0.7vw, 0.95rem);
-  --space-sm: clamp(0.75rem, 0.5rem + 1vw, 1.35rem);
-  --space-md: clamp(1rem, 0.7rem + 1.3vw, 1.75rem);
-  --space-lg: clamp(1.35rem, 0.95rem + 1.75vw, 2.35rem);
-  --space-xl: clamp(1.95rem, 1.35rem + 2.6vw, 3.4rem);
-
-  /* Controls */
-  --input-date-width: clamp(10.5rem, 5.5rem + 22vw, 18.5rem);
-  --control-min-height: clamp(2.75rem, 2.2rem + 2.4vw, 3.8rem);
-  --chip-min-width: clamp(4.4rem, 2.8rem + 7vw, 7.2rem);
-  --table-col-prize-width: clamp(5.6rem, 3.8rem + 8vw, 8.5rem);
-
-  /* Lottery Board Numbers: Các giải thường đồng đều, Highlight (G8 & ĐB) to hơn 10% */
-  --num-size-base: clamp(1.38rem, 0.66rem + 3.19vw, 2.5rem);
-  --num-size-highlight: calc(var(--num-size-base) * 1.1);
-
-  font-family: var(--font-sans);
-  color: var(--text);
-  background: var(--bg);
+  /* system font: Roboto on Android, no network request before first paint */
+  font-family: Roboto, system-ui, sans-serif;
+  color: #141414;
+  background: #fff;
   -webkit-text-size-adjust: 100%;
+}
+
+/* tablet, both orientations: Galaxy Tab A7 is 1333x800 dp, minus status and navigation bars */
+@media (min-width: 600px) and (min-height: 600px) {
+  :root {
+    --bar-h: 56px;
+    --head-h: 40px;
+    --label-w: 52px;
+    --chip-fs: 18px;
+  }
 }
 
 * {
@@ -118,577 +40,191 @@
   display: none !important;
 }
 
-html,
-body {
-  overflow-x: hidden;
-}
-
 body {
   min-width: 320px;
-  min-height: 100svh;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
 }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border-width: 0;
 }
 
-button,
-input {
-  font: inherit;
-  color: inherit;
-  touch-action: manipulation;
-}
-
-/* ==========================================================================
-   Header - Full Width & Authentic Lottery Banner
-   ========================================================================== */
-.app-header {
+/* Day bar: 7 recent draws + date picker, one row */
+header {
   position: sticky;
   top: 0;
-  z-index: 30;
-  background: #ffffff;
-  border-bottom: 2px solid #8c0000;
-  box-shadow: 0 2px 8px rgba(140, 0, 0, 0.12);
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-xs));
-  padding-left: max(var(--space-sm), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--space-sm), env(safe-area-inset-right, 0px));
-}
-
-.header-inner {
-  width: 100%;
-  margin-inline: 0;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  padding: var(--space-xs) 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-width: 0;
-  flex-shrink: 1;
-}
-
-.brand-icon {
-  width: clamp(2.3rem, 1.9rem + 1.5vw, 3.2rem);
-  height: clamp(2.3rem, 1.9rem + 1.5vw, 3.2rem);
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, #c21807, #800c02);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(194, 24, 7, 0.4);
-}
-
-.brand-icon svg {
-  width: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem);
-  height: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem);
-}
-
-.brand-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-width: 0;
-}
-
-.brand-title {
-  font-size: var(--fs-xl);
-  font-weight: 900;
-  color: #8c0000;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-}
-
-.brand-title-short {
-  display: none;
-}
-
-.brand-badge {
-  font-size: var(--fs-2xs);
-  font-weight: 800;
-  color: #ffffff;
-  background: #c21807;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-  animation: pulse-badge 2s infinite ease-in-out;
-}
-
-@keyframes pulse-badge {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(0.96);
-  }
-}
-
-@media (max-width: 460px) {
-  .brand-badge {
-    display: none;
-  }
-}
-
-@media (max-width: 350px) {
-  .brand-title-full {
-    display: none;
-  }
-  .brand-title-short {
-    display: inline;
-  }
-}
-
-/* ==========================================================================
-   Pick Date Form - Enlarged & High Contrast
-   ========================================================================== */
-.pick-date-form {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  flex-shrink: 0;
-}
-
-.pick-date-form input[type="date"] {
-  font-size: var(--fs-base);
-  font-weight: 750;
-  padding: var(--space-xs) var(--space-sm);
-  width: var(--input-date-width);
-  min-width: 10.2rem;
-  min-height: var(--control-min-height);
-  border: 1.5px solid #d9d9d9;
-  border-radius: var(--radius);
-  background: #ffffff;
-  color: #141414;
-  font-variant-numeric: tabular-nums;
-  outline: none;
-  transition: all 0.2s ease;
-  color-scheme: light;
-}
-
-.pick-date-form input[type="date"]::-webkit-datetime-edit {
-  padding: 0;
-}
-
-.pick-date-form input[type="date"]::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  padding: 4px;
-  margin-left: 0.4rem;
-  opacity: 0.9;
-  filter: invert(12%) sepia(80%) saturate(6000%) hue-rotate(355deg)
-    brightness(85%) contrast(110%);
-}
-
-.pick-date-form input[type="date"]:focus {
-  border-color: #c21807;
-  box-shadow: 0 0 0 3px rgba(194, 24, 7, 0.2);
-}
-
-.pick-date-form button {
-  padding: var(--space-xs) var(--space-lg);
-  min-height: var(--control-min-height);
-  min-width: 58px;
-  font-size: var(--fs-base);
-  font-weight: 800;
-  border: 1px solid #8c0000;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, #c21807, #8c0000);
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  box-shadow: 0 2px 4px rgba(140, 0, 0, 0.25);
-}
-
-.pick-date-form button:hover {
-  background: linear-gradient(135deg, #a81405, #700000);
-  box-shadow: 0 3px 6px rgba(140, 0, 0, 0.35);
-}
-
-/* ==========================================================================
-   Main Container - No Limit, Edge-to-Edge Responsive
-   ========================================================================== */
-.app-main {
-  width: 100%;
-  margin-inline: 0;
-  padding-left: max(var(--space-sm), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--space-sm), env(safe-area-inset-right, 0px));
-  padding-bottom: max(var(--space-xl), env(safe-area-inset-bottom, 0px));
+  height: calc(var(--bar-h) + var(--safe-top));
+  padding-top: var(--safe-top);
+  background: #fff;
 }
 
 #day-tabs {
+  flex: 7;
   display: flex;
-  gap: var(--space-2xs);
-  padding: var(--space-xs) 0 var(--space-2xs);
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-#day-tabs::-webkit-scrollbar {
-  display: none;
+  min-width: 0;
 }
 
 .chip {
-  flex: none;
+  position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem var(--space-sm);
-  min-width: var(--chip-min-width);
-  min-height: 40px;
-  border: 1.5px solid #d9d9d9;
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  color: var(--text);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.chip:hover {
-  border-color: #ffa39e;
-  background: #fff1f0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .chip-sub {
-  font-size: var(--fs-2xs);
-  font-weight: 750;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  font-size: calc(var(--chip-fs) - 2px);
+  color: #595959;
 }
 
 .chip-main {
-  font-size: var(--fs-sm);
-  font-weight: 850;
+  font-size: var(--chip-fs);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  margin-top: 1px;
-  line-height: 1.2;
 }
 
 .chip.is-on {
-  border-color: #8c0000;
-  background: linear-gradient(135deg, #c21807, #8c0000);
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(140, 0, 0, 0.35);
+  background: var(--red);
+  color: #fff;
 }
 
 .chip.is-on .chip-sub {
-  color: #ffe58f;
+  color: inherit;
 }
 
-.chip.is-on .chip-main {
-  color: #ffffff;
+.chip:focus-visible {
+  outline: 2px solid #0958d9;
+  outline-offset: -2px;
 }
 
-/* ==========================================================================
-   Status Row
-   ========================================================================== */
-.status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  padding: var(--space-xs) 0.1rem var(--space-sm);
+.chip:has(:focus-visible) {
+  outline: 2px solid #0958d9;
+  outline-offset: -2px;
 }
 
-.day-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
+#pick-date {
+  border-left: 1px solid var(--line);
 }
 
-.day-icon {
-  width: clamp(18px, 15px + 0.6vw, 24px);
-  height: clamp(18px, 15px + 0.6vw, 24px);
-  color: #c21807;
-  flex-shrink: 0;
-}
-
-#day-label {
-  font-size: var(--fs-lg);
-  font-weight: 900;
-  color: #8c0000;
-  letter-spacing: -0.01em;
-  text-transform: capitalize;
-}
-
-.scroll-hint {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3xs);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: #8c0000;
-  background: #fff1f0;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid #ffa39e;
-}
-
-@media (min-width: 768px) {
-  .scroll-hint {
-    display: none;
-  }
-}
-
-#error {
-  margin: var(--space-xs) 0 var(--space-md);
-  padding: var(--space-sm) var(--space-md);
-  border: 1.5px solid #ffccc7;
-  border-radius: var(--radius);
-  background: #fff1f0;
-  color: #cf1322;
-  font-size: var(--fs-base);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Authentic Vietnamese Lottery Board (Minh Ngọc / XSKT Table Layout)
-   ========================================================================== */
-.board-container {
+/* the native input covers the cell invisibly, so a tap anywhere opens the picker */
+#date-input,
+#date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  container-type: inline-size;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-  overscroll-behavior-x: contain;
-  border-radius: var(--radius);
-  border: 1.5px solid #8c0000;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  scrollbar-width: thin;
+  height: 100%;
+  opacity: 0;
 }
 
+/* Result table: every province and all 18 numbers per column fit one phone screen */
 .kq {
-  width: 100%;
-  min-width: calc(
-    var(--table-col-prize-width) + (var(--cols, 3) * clamp(140px, 26vw, 320px))
+  /* vh, not dvh: a WebView has no collapsing toolbar, and old WebViews lack dvh */
+  --col: calc((100vw - var(--safe-left) - var(--safe-right) - var(--label-w)) / var(--cols, 3));
+  --fit: calc(
+    (100vh - var(--bar-h) - var(--head-h) - var(--safe-top) - var(--safe-bottom)) / 18
   );
-  border-collapse: collapse;
+  /* 4.4: six digits at the 1.3x system font scale, 1.24: line height plus cell padding */
+  --num: clamp(18px, min(var(--col) / 4.4, var(--fit) / 1.24), 60px);
+  /* spare height goes into the lines, up to 1.6, instead of a gap below the table */
+  --num-line: clamp(var(--num) * 1.15, var(--fit) - var(--num) * 0.04 - 1px, var(--num) * 1.6);
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
   text-align: center;
 }
 
-/* Header đài: Đỏ đô truyền thống, chữ trắng sang trọng */
 .kq thead th {
-  background: #8c0000;
-  color: #ffffff;
-  padding: var(--space-sm) var(--space-xs);
-  border-bottom: 2px solid #5a0000;
-  border-right: 1px solid #a80000;
-  text-align: center;
-}
-
-.kq thead th:last-child {
-  border-right: none;
-}
-
-.p-name {
-  display: block;
-  font-size: var(--fs-lg);
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  word-break: break-word;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.p-code {
-  display: inline-block;
-  font-size: var(--fs-2xs);
-  font-weight: 750;
-  color: #ffe58f;
-  background: rgba(0, 0, 0, 0.25);
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  margin-top: 4px;
-  letter-spacing: 0.04em;
-}
-
-/* Cột Giải cố định bên trái (Sticky Column) */
-.kq thead .corner,
-.kq tbody th {
   position: sticky;
-  left: 0;
-  z-index: 10;
-  width: var(--table-col-prize-width);
-  min-width: var(--table-col-prize-width);
-  max-width: calc(var(--table-col-prize-width) + 0.6rem);
-  background: #f5f5f5;
-  border-right: 2px solid #8c0000;
-  border-bottom: 1px solid #d9d9d9;
-  font-size: var(--fs-sm);
-  font-weight: 850;
-  color: #262626;
-  text-align: center;
-  padding: var(--space-sm) var(--space-2xs);
+  top: calc(var(--bar-h) + var(--safe-top));
+  z-index: 1;
+  height: var(--head-h);
+  background: var(--red-dark);
+  color: #fff;
+  font-size: clamp(13px, var(--col) / 6.4, 22px);
+  font-weight: 700;
   white-space: nowrap;
-  box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.12);
 }
 
 .kq thead .corner {
-  z-index: 20;
-  background: #700000;
-  color: #ffe58f;
-  border-bottom: 2px solid #5a0000;
-  font-size: var(--fs-base);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  width: var(--label-w);
 }
 
-/* Cells */
-.kq tbody td {
-  padding: var(--space-xs) var(--space-2xs);
-  border-bottom: 1px solid #e8e8e8;
-  border-right: 1px solid #e8e8e8;
-  text-align: center;
-  vertical-align: middle;
-  background: #ffffff;
-}
-
-.kq tbody td:last-child {
-  border-right: none;
-}
-
-.kq tbody tr:last-child th,
-.kq tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.kq tbody tr:nth-child(even):not(.is-special):not(.is-top) td {
-  background: #fafafa;
-}
-
-/* Number Container - Strictly 1 number per line across all prizes */
-.num-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3xs);
-  width: 100%;
-}
-
-.num-wrap.is-g4,
-.num-wrap.is-g6,
-.num-wrap.is-g3 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3xs);
-  width: 100%;
-}
-
-/* ==========================================================================
-   Typography Chữ số - Chuẩn sắc nét, to rõ, các giải đều nhau
-   - Các giải thông thường: to đồng đều nhau
-   - Giải Đặc Biệt: to hơn các giải khác 10%
-   - Giải Tám: highlight và to bằng Giải Đặc Biệt
-   ========================================================================== */
-.num {
-  display: block;
-  width: 100%;
-  text-align: center;
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: var(--num-size-base);
-  font-weight: 850;
-  line-height: 1.38;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  color: #141414;
-  padding: 2px 4px;
-}
-
-/* Giải tám (Highlight nổi bật, cỡ số to bằng Giải Đặc Biệt = 110% giải thường) */
-.kq tbody tr.is-top td {
-  background: #f0f7ff;
-}
-
-.kq tbody tr.is-top th {
-  background: #e6f4ff;
-  color: #0050b3;
-  font-weight: 900;
-}
-
-.kq tbody tr.is-top .num {
-  font-size: var(--num-size-highlight);
-  font-weight: 950;
-  color: #0958d9;
-  letter-spacing: 0.06em;
-  text-shadow: 0 1px 1px rgba(9, 88, 217, 0.15);
-}
-
-/* Giải Đặc Biệt (Highlight đỏ rực rỡ, to hơn giải thường 10%, bằng Giải Tám) */
-.kq tbody tr.is-special td {
-  background: #fff1f0;
-}
-
-.kq tbody tr.is-special th {
-  background: #ffe8e6;
-  color: #cf1322;
-  font-weight: 950;
-}
-
-.kq tbody tr.is-special .num {
-  font-size: var(--num-size-highlight);
-  font-weight: 950;
-  color: #cf1322;
-  letter-spacing: 0.06em;
-  text-shadow: 0 1px 1px rgba(207, 19, 34, 0.15);
-}
-
-/* Loading & Toast */
-.board-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  min-height: 280px;
+.kq tbody th {
+  background: #f5f5f5;
   color: #595959;
-  font-size: var(--fs-base);
+  font-size: var(--chip-fs);
   font-weight: 700;
 }
 
+.kq tbody th,
+.kq tbody td {
+  padding: calc(var(--num) * 0.04) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kq tbody td {
+  border-left: 1px solid var(--line);
+}
+
+.num {
+  display: block;
+  font-size: var(--num);
+  font-weight: 700;
+  line-height: var(--num-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-top td {
+  background: #f0f7ff;
+  color: #0958d9;
+}
+
+.is-special td,
+.is-special th {
+  background: #fff1f0;
+  color: #cf1322;
+}
+
+#error {
+  padding: 12px;
+  background: #fff1f0;
+  color: #cf1322;
+  font-weight: 700;
+  text-align: center;
+}
+
+.board-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 12px;
+  color: #595959;
+}
+
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #f0f0f0;
-  border-top-color: #c21807;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--line);
+  border-top-color: var(--red);
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
@@ -701,16 +237,10 @@ input {
 
 #toast {
   position: fixed;
-  bottom: max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.8rem));
-  left: 50%;
-  transform: translateX(-50%);
-  padding: var(--space-xs) var(--space-lg);
-  border-radius: var(--radius-pill);
+  inset: auto 0 0;
+  z-index: 3;
+  padding: 10px 12px calc(10px + var(--safe-bottom));
   background: #141414;
-  color: #ffffff;
-  font-size: var(--fs-base);
-  font-weight: 700;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-  z-index: 100;
-  white-space: nowrap;
+  color: #fff;
+  text-align: center;
 }
