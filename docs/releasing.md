@@ -14,4 +14,9 @@ Preview without changing files or pushing:
 npm run release -- patch --dry-run
 ```
 
-This automates the OTA release, not a signed Play Store APK. The Android workflow currently builds a debug APK.
+The same push starts the Android workflow, which builds a signed release APK and keeps it as the `android-release-apk` artifact for 7 days. It needs two repository secrets (Settings > Secrets and variables > Actions):
+
+- `ANDROID_KEYSTORE_BASE64`: the keystore file, base64 encoded. The key alias is `xsmn`.
+- `ANDROID_KEYSTORE_PASSWORD`: the password of the keystore and its key.
+
+Keep the keystore and its password backed up outside this repository. Android only installs an update over an app signed with the same key, so losing it means every user has to uninstall first. An app installed from an older debug APK also has to be uninstalled once.

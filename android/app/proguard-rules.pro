@@ -19,3 +19,9 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# @capgo/capacitor-updater ships these rules but does not export them to the app.
+# It parses JSON and calls Capacitor through reflection, so R8 must not rename either side.
+-keepattributes *Annotation*, Signature
+-keep class ee.forgr.capacitor_updater.** { *; }
+-keep class com.getcapacitor.** { *; }
