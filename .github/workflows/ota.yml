@@ -21,10 +21,10 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -61,6 +61,6 @@ jobs:
             TAG="${VERSION}"
           fi
           gh release create "${TAG}" ota-bundle.zip \
-            --title "OTA ${VERSION}" \
+            --title "Xổ Số Miền Nam ${VERSION}" \
             --notes "Web bundle ${VERSION}. The app checks GitHub Releases for this zip." \
             --latest

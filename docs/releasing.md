@@ -14,7 +14,7 @@ Preview without changing files or pushing:
 npm run release -- patch --dry-run
 ```
 
-The same push starts the Android workflow, which builds a signed release APK and keeps it as the `android-release-apk` artifact for 7 days. It needs two repository secrets (Settings > Secrets and variables > Actions):
+The same push starts the Android workflow, which builds a signed release APK and attaches it to the same GitHub Release. It needs two repository secrets (Settings > Secrets and variables > Actions):
 
 - `ANDROID_KEYSTORE_BASE64`: the keystore file, base64 encoded. The key alias is `xsmn`.
 - `ANDROID_KEYSTORE_PASSWORD`: the password of the keystore and its key.
