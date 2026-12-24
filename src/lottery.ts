@@ -12,7 +12,7 @@ export type Day = {
 
 // ponytail: prod URL is the default; VITE_LOTTERY_API only exists for pointing at wrangler dev
 const API = (
-  import.meta.env.VITE_LOTTERY_API ?? 'https://xsmn-api.zxccc.workers.dev'
+  import.meta.env.VITE_LOTTERY_API ?? 'https://xsmn-api.playgroup.workers.dev'
 ).replace(/\/$/, '')
 
 async function request(query: string): Promise<Day[]> {
