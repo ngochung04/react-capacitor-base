@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import './index.css'
 import { markAppReady, syncUpdate } from './ota.ts'
-import { fetchDay, fetchRecent } from './lottery.ts'
+import { fetchDay, fetchRecent, savedRecent } from './lottery.ts'
 import type { Day } from './lottery.ts'
 
 function requiredElement<T extends HTMLElement>(
@@ -238,24 +238,43 @@ async function showDay(iso: string) {
   }
 }
 
+// swaps in a new 7-day list without moving the user off the day they are reading;
+// someone on the newest day follows along to the new newest day
+function showRecent(days: Day[]) {
+  const active = ui.dateInput.value
+  const wasNewest = !current || active === toIso(recent[0]?.date ?? '')
+  const shown = wasNewest ? days[0] : days.find((day) => toIso(day.date) === active)
+  recent = days
+  if (shown) {
+    current = shown
+    ui.dateInput.value = toIso(shown.date) ?? ''
+    ui.error.hidden = true
+    renderBoard()
+  }
+  renderTabs()
+}
+
 async function loadRecent() {
   if (loading) {
     return
   }
   loading = true
-  ui.error.hidden = true
-  renderLoading()
-  try {
-    recent = await fetchRecent()
-    current = recent[0]
-    const iso = current ? toIso(current.date) : undefined
-    if (iso) {
-      ui.dateInput.value = iso
+  if (recent.length === 0) {
+    const saved = savedRecent()
+    if (saved.length > 0) {
+      showRecent(saved)
+    } else if (!current) {
+      ui.error.hidden = true
+      renderLoading()
     }
-    renderTabs()
-    renderBoard()
+  }
+  try {
+    showRecent(await fetchRecent())
   } catch (error) {
-    current = undefined
+    if (current) {
+      showToast('Không cập nhật được, đang hiện kết quả đã lưu')
+      return
+    }
     renderBoard()
     ui.error.textContent =
       error instanceof Error ? error.message : 'Không tải được kết quả'
@@ -304,9 +323,11 @@ void loadRecent()
 
 if (Capacitor.isNativePlatform()) {
   startAutoUpdate()
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      void autoUpdate()
-    }
-  })
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    void autoUpdate()
+    void loadRecent()
+  }
+})
