@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core'
 import { CapacitorUpdater } from '@capgo/capacitor-updater'
+import { version as packagedVersion } from '../package.json'
 
 export type AvailableUpdate = {
   version: string
@@ -36,7 +37,7 @@ export function versionFromTag(tagName: string): string {
 }
 
 export function isNewerVersion(candidate: string, current: string): boolean {
-  if (!current || current === 'builtin') {
+  if (!current) {
     return true
   }
 
@@ -111,7 +112,10 @@ export async function checkForUpdate(): Promise<UpdateCheck> {
       fetchLatestGithubRelease(repo),
       CapacitorUpdater.current(),
     ])
-    return interpretGithubRelease(release, current.bundle.version)
+    // the bundle shipped inside the APK reports 'builtin', not the version it was built from
+    const running =
+      current.bundle.version === 'builtin' ? packagedVersion : current.bundle.version
+    return interpretGithubRelease(release, running)
   } catch (error) {
     if (error instanceof Error && error.message === 'No GitHub release found') {
       return {
